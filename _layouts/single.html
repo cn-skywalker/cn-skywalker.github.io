@@ -125,9 +125,10 @@ layout: default
     {% endif %}
   </article>
 
-  {% comment %}文章页底部：同分类的最新文章，再由 related.html 排除同一系列的篇目，取 4 篇。{% endcomment %}
+  {% comment %}文章页底部：同分类的其他文章，再由 related.html 排除同一系列的篇目，取 4 篇。
+  GitHub Pages（Jekyll 3.10）的 where_exp 只接受单个比较，所以两个条件分两次筛选。{% endcomment %}
   {% if page.is_post and page.related and page.categories[0] %}
-    {% assign related_posts = site.posts | where_exp: "p", "p.categories contains page.categories[0] and p.url != page.url" %}
+    {% assign related_posts = site.posts | where_exp: "p", "p.categories[0] == page.categories[0]" | where_exp: "p", "p.url != page.url" %}
     {% if related_posts.size > 0 %}
       {% include blog/related.html %}
     {% endif %}

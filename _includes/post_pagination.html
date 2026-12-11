@@ -2,6 +2,7 @@
 
 {% comment %}
   文章的上一篇/下一篇：系列文章按 series_no 在系列内查找，其他页面沿用 page.previous / page.next。
+  GitHub Pages（Jekyll 3.10）的 where_exp 只接受单个比较，所以两个条件分两次筛选。
 {% endcomment %}
 {% assign prev_post = nil %}
 {% assign next_post = nil %}
@@ -9,9 +10,9 @@
 {% if page.is_post and page.series %}
   {% assign in_series = true %}
   {% assign n = page.series_no | minus: 1 %}
-  {% assign prev_post = site.posts | where_exp: "p", "p.series == page.series and p.series_no == n" | first %}
+  {% assign prev_post = site.posts | where_exp: "p", "p.series == page.series" | where_exp: "p", "p.series_no == n" | first %}
   {% assign n = page.series_no | plus: 1 %}
-  {% assign next_post = site.posts | where_exp: "p", "p.series == page.series and p.series_no == n" | first %}
+  {% assign next_post = site.posts | where_exp: "p", "p.series == page.series" | where_exp: "p", "p.series_no == n" | first %}
 {% else %}
   {% assign prev_post = page.previous %}
   {% assign next_post = page.next %}

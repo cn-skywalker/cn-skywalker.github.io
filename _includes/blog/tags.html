@@ -1,3 +1,4 @@
+{% comment %}标签面板：列出这些文章用到的全部标签，按文章数从多到少排列，数目相同的按标签名排列。GitHub Pages（Jekyll 3.10）的 where_exp 不接受 contains，文章数用普通循环来数。{% endcomment %}
 {% assign seen = "" %}
 {% assign keys = "" %}
 {% for p in include.posts %}
@@ -6,7 +7,10 @@
 {% if seen contains t2 %}
 {% else %}
 {% assign seen = seen | append: t2 %}
-{% assign n = include.posts | where_exp: "p", "p.tags contains t" | size %}
+{% assign n = 0 %}
+{% for q in include.posts %}
+{% if q.tags contains t %}{% assign n = n | plus: 1 %}{% endif %}
+{% endfor %}
 {% assign inv = 10000 | minus: n %}
 {% assign k = inv | append: "0000" | slice: 0, 4 | append: "|" | append: t %}
 {% assign keys = keys | append: k | append: ";" %}
@@ -18,7 +22,10 @@
 {% for k in keys %}
 {% if k == "" %}{% continue %}{% endif %}
 {% assign tag = k | split: "|" | last %}
-{% assign n = include.posts | where_exp: "p", "p.tags contains tag" | size %}
+{% assign n = 0 %}
+{% for q in include.posts %}
+{% if q.tags contains tag %}{% assign n = n | plus: 1 %}{% endif %}
+{% endfor %}
 <a class="blog-tag" href="#tag={{ tag | url_encode }}" data-tag="{{ tag }}"><span class="blog-tag__name">{{ tag }}</span><span class="blog-tag__count">{{ n }}</span></a>
 {% endfor %}
 </div>

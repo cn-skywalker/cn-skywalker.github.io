@@ -786,8 +786,29 @@ class Renderer:
         return dt.isoformat() if dt else ""
 
     # -- parsing and partials ----------------------------------------------
+    # GitHub Pages (Jekyll 3.10) reads the expression of where_exp as a single comparison;
+    # and and or are understood by Liquid itself, but not by that filter there.
+    WHERE_EXP_RE = re.compile(
+        r"\bwhere_exp\s*:\s*(?:\"[^\"]*\"|'[^']*')\s*,\s*(\"[^\"]*\"|'[^']*')")
+    LOGIC_WORD_RE = re.compile(r"(?:^|\s)(and|or)(?:\s|$)")
+
+    def check_where_exp(self, source, relpath):
+        found = 0
+        for match in self.WHERE_EXP_RE.finditer(source):
+            expression = match.group(1)[1:-1].replace("\\\"", "\"")
+            without_strings = re.sub(r"\"[^\"\n]*\"|'[^'\n]*'", " ", expression)
+            word = self.LOGIC_WORD_RE.search(without_strings)
+            if word:
+                self.issues.append(Issue(
+                    "error", "where_exp with '%s': GitHub Pages (Jekyll 3.10) accepts a single "
+                    "comparison only; filter twice or use a loop" % word.group(1),
+                    relpath, source.count("\n", 0, match.start()) + 1))
+                found += 1
+        return found
+
     def parse_liquid(self, source, relpath):
         """Parse a template; retry with Jekyll-compatible rewrites if needed."""
+        self.check_where_exp(source, relpath)
         try:
             return self.env.parse(source, name=relpath)
         except LiquidSyntaxError as first:

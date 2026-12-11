@@ -1,35 +1,53 @@
-{% comment %}专题系列：从文章的 series 字段归纳，按最新文章日期从新到旧排列。{% endcomment %}
-{% assign groups = include.posts | where_exp: "p", "p.series" | group_by_exp: "p", "p.series" %}
+{% comment %}
+  专题系列：从文章的 series 字段归纳。系列按其中最新一篇文章的日期从新到旧排列，系列内按 series_no 从小到大排列。
+  做法与 list.html 相同：给每篇文章生成排序键，排序后用序号回查原数组。
+  只用 Liquid 自带的比较和排序，因为 GitHub Pages（Jekyll 3.10）的 where_exp、group_by_exp 不接受复合条件。
+{% endcomment %}
+{% assign all = include.posts %}
+{% assign total = 0 %}
 {% assign keys = "" %}
-{% for g in groups %}
-{% assign latest = "" %}
-{% assign gitems = g.items | sort: "series_no" %}
-{% for p in gitems %}
+{% for p in all %}
+{% if p.series %}
+{% assign total = total | plus: 1 %}
 {% assign d = p.date | date: "%Y%m%d%H%M%S" %}
-{% if d > latest %}{% assign latest = d %}{% endif %}
+{% assign keys = keys | append: d | append: "-" | append: forloop.index0 | append: ";" %}
+{% endif %}
 {% endfor %}
-{% assign gi = forloop.index0 %}
-{% assign keys = keys | append: latest | append: "|" | append: gi | append: ";" %}
-{% endfor %}
-{% assign keys = keys | split: ";" | sort | reverse %}
-{% if groups.size > 0 %}
+{% assign sorted = keys | split: ";" | sort | reverse %}
+{% if total > 0 %}
 <section class="blog-series">
 <h2 class="blog-section-title">专题系列</h2>
 <div class="blog-series-grid">
-{% for k in keys %}
-{% if k == "" %}{% continue %}{% endif %}
-{% assign i = k | split: "|" | last | plus: 0 %}
-{% assign g = groups[i] %}
-{% assign gitems = g.items | sort: "series_no" %}
-{% assign p0 = gitems | last %}
-{% assign cname = p0.categories[0] %}
+{% assign seen = "" %}
+{% for s in sorted %}
+{% if s == "" %}{% continue %}{% endif %}
+{% assign i = s | split: "-" | last | plus: 0 %}
+{% assign head = all[i] %}
+{% assign marker = "|" | append: head.series | append: "|" %}
+{% if seen contains marker %}
+{% else %}
+{% assign seen = seen | append: marker %}
+{% assign latest = s | split: "-" | first %}
+{% assign cname = head.categories[0] %}
 {% assign cat = site.data.blog_categories | where_exp: "c", "c.name == cname" | first %}
-{% assign latest = k | split: "|" | first %}
 <div class="blog-series-card{% if cat %} blog-cat--{{ cat.key }}{% endif %}">
-<h3 class="blog-series-card__title">{{ g.name }}</h3>
-<p class="blog-series-card__meta">{{ g.size }} 篇 &middot; 最近更新 {{ latest | slice: 0, 4 }}-{{ latest | slice: 4, 2 }}-{{ latest | slice: 6, 2 }}</p>
+<h3 class="blog-series-card__title">{{ head.series }}</h3>
+{% assign count = 0 %}
+{% assign mkeys = "" %}
+{% for q in all %}
+{% if q.series == head.series %}
+{% assign count = count | plus: 1 %}
+{% if q.series_no %}{% assign sn = q.series_no | prepend: "00" | slice: -3, 3 %}{% else %}{% assign sn = "999" %}{% endif %}
+{% assign mkeys = mkeys | append: sn | append: "|" | append: forloop.index0 | append: ";" %}
+{% endif %}
+{% endfor %}
+<p class="blog-series-card__meta">{{ count }} 篇 &middot; 最近更新 {{ latest | slice: 0, 4 }}-{{ latest | slice: 4, 2 }}-{{ latest | slice: 6, 2 }}</p>
 <ol class="blog-series-card__list">
-{% for p in gitems %}
+{% assign members = mkeys | split: ";" | sort %}
+{% for m in members %}
+{% if m == "" %}{% continue %}{% endif %}
+{% assign j = m | split: "|" | last | plus: 0 %}
+{% assign p = all[j] %}
 <li>
 {% assign noclass = "blog-no" %}
 {% unless cat %}{% assign noclass = "blog-no blog-no--plain" %}{% endunless %}
@@ -39,6 +57,7 @@
 {% endfor %}
 </ol>
 </div>
+{% endif %}
 {% endfor %}
 </div>
 </section>
