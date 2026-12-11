@@ -44,5 +44,19 @@ $sidebar-screen-min-width   : 1024px;
     --global-text-color                 : #{$dark-gray};
     --global-text-color-light           : #{$light-gray};
     --global-thead-color                : #{$lighter-gray};
+    /* Blog pages: secondary text, hairlines, surfaces and the four category colors */
+    --blog-muted                        : #5b6670;
+    --blog-hairline                     : #e3e8ea;
+    --blog-row-hover                    : #f2f6f7;
+    --blog-surface                      : #f5f8f9;
+    --blog-base-bg                      : #fff;
+    --blog-cat-a-fg                     : #0b635b;
+    --blog-cat-a-bg                     : #d8efe9;
+    --blog-cat-b-fg                     : #3d35ad;
+    --blog-cat-b-bg                     : #e2e1f7;
+    --blog-cat-c-fg                     : #8a4f00;
+    --blog-cat-c-bg                     : #f7e7cb;
+    --blog-cat-d-fg                     : #4a5563;
+    --blog-cat-d-bg                     : #e5e8ec;
 }
 

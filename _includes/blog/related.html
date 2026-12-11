@@ -1,0 +1,74 @@
+{% comment %}
+  文章页底部的推荐卡片：同分类、非同一系列的最新 4 篇。数据来自 single.html 里的 related_posts。
+{% endcomment %}
+
+<div class="page__related blog-related-wrap">
+  <h4 class="page__related-title">{{ site.data.ui-text[site.locale].related_label | default: "You May Also Enjoy" }}</h4>
+  <div class="blog-related">
+    {% comment %}
+      排序：日期从新到旧；同一天的文章按 series_no 从小到大。
+      每篇生成一个键“99999999 - 发布日期(yyyyMMdd)|三位 series_no|三位序号”，升序排序后用序号回查原数组。
+      各段都补足固定位数，保证字符串排序与数值排序一致。
+    {% endcomment %}
+    {% assign rel_keys = "" %}
+    {% for p in related_posts %}
+      {% assign rel_ymd = p.date | date: "%Y%m%d" %}
+      {% assign rel_d = 99999999 | minus: rel_ymd %}
+      {% if p.series_no %}
+        {% assign rel_n = p.series_no | prepend: "00" %}
+      {% else %}
+        {% assign rel_n = "000" %}
+      {% endif %}
+      {% if forloop.index0 < 10 %}
+        {% assign rel_idx = forloop.index0 | prepend: "00" %}
+      {% elsif forloop.index0 < 100 %}
+        {% assign rel_idx = forloop.index0 | prepend: "0" %}
+      {% else %}
+        {% assign rel_idx = forloop.index0 %}
+      {% endif %}
+      {% assign rel_keys = rel_keys | append: rel_d | append: "|" | append: rel_n | append: "|" | append: rel_idx | append: ";" %}
+    {% endfor %}
+
+    {% assign rel_count = 0 %}
+    {% assign rel_sorted = rel_keys | split: ";" | sort %}
+    {% for s in rel_sorted %}
+      {% if s == "" %}
+        {% continue %}
+      {% endif %}
+      {% assign rel_i = s | split: "|" | last | plus: 0 %}
+      {% assign post = related_posts[rel_i] %}
+      {% comment %}系列目录已在页头给出，这里跳过同一系列的篇目。{% endcomment %}
+      {% if post.series and post.series == page.series %}
+        {% continue %}
+      {% endif %}
+      {% if rel_count >= 4 %}
+        {% break %}
+      {% endif %}
+      {% assign rel_count = rel_count | plus: 1 %}
+      {% comment %}正文以一级标题开头时，先去掉这个标题再取摘要。{% endcomment %}
+      {% assign rel_body = post.content %}
+      {% assign rel_head = rel_body | slice: 0, 3 %}
+      {% if rel_head == "<h1" %}
+        {% assign rel_parts = rel_body | split: "</h1>" %}
+        {% if rel_parts.size > 1 %}
+          {% assign rel_body = rel_parts | slice: 1, 999 | join: "</h1>" %}
+        {% endif %}
+      {% endif %}
+      {% assign rel_first = rel_body | split: "</p>" | first %}
+      {% assign rel_text = rel_first | strip_html | strip_newlines | strip %}
+      <article class="blog-related__item">
+        <time class="blog-related__date" datetime="{{ post.date | date: "%Y-%m-%d" }}">{{ post.date | date: "%Y-%m-%d" }}</time>
+        <a class="blog-related__title" href="{{ base_path }}{{ post.url }}">
+          {% if post.series %}
+            <span class="blog-related__series">{{ post.series }}</span><span class="blog-no">{{ post.series_no }}</span><span class="blog-related__name">{{ post.short | default: post.title }}</span>
+          {% else %}
+            {{ post.title }}
+          {% endif %}
+        </a>
+        {% if rel_text != "" %}
+          <p class="blog-related__excerpt">{{ rel_text | truncate: 90, "…" }}</p>
+        {% endif %}
+      </article>
+    {% endfor %}
+  </div>
+</div>

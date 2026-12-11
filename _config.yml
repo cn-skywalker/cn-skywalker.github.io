@@ -173,23 +173,34 @@ exclude:
   - .github
   - .jekyll-assets-cache
   - .sass-cache
+  - _config_docker.yml
+  - AGENTS.md
+  - CLAUDE.md
   - assets/js/_main.js
   - assets/js/plugins
   - assets/js/vendor
   - CHANGELOG
   - Capfile
+  - CONTRIBUTING.md
   - config
   - Dockerfile
   - Gemfile
+  - docker-compose.yaml
   - Gruntfile.js
   - gulpfile.js
   - LICENSE
   - local
   - log
+  - markdown_generator
   - node_modules
   - package.json*
   - Rakefile
+  - README.md
   - README
+  - scripts
+  - talkmap.ipynb
+  - talkmap_out.ipynb
+  - talkmap.py
   - tmp
   - vendor
 keep_files:
@@ -251,6 +262,7 @@ defaults:
       comments: true
       share: true
       related: true
+      is_post: true
   # _pages
   - scope:
       path: ""

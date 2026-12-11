@@ -1,16 +1,39 @@
 {% include base_path %}
 
-{% if page.previous or page.next %}
-  <nav class="pagination">
-    {% if page.previous %}
-      <a href="{{ base_path }}{{ page.previous.url }}" class="pagination--pager" title="{{ page.previous.title | markdownify | strip_html }}">{{ site.data.ui-text[site.locale].pagination_previous | default: "Previous" }}</a>
+{% comment %}
+  文章的上一篇/下一篇：系列文章按 series_no 在系列内查找，其他页面沿用 page.previous / page.next。
+{% endcomment %}
+{% assign prev_post = nil %}
+{% assign next_post = nil %}
+{% assign in_series = false %}
+{% if page.is_post and page.series %}
+  {% assign in_series = true %}
+  {% assign n = page.series_no | minus: 1 %}
+  {% assign prev_post = site.posts | where_exp: "p", "p.series == page.series and p.series_no == n" | first %}
+  {% assign n = page.series_no | plus: 1 %}
+  {% assign next_post = site.posts | where_exp: "p", "p.series == page.series and p.series_no == n" | first %}
+{% else %}
+  {% assign prev_post = page.previous %}
+  {% assign next_post = page.next %}
+{% endif %}
+
+{% if in_series or prev_post or next_post %}
+  <nav class="pagination{% if in_series %} blog-pagination{% endif %}">
+    {% if prev_post %}
+      {% if in_series %}
+        {% assign prev_label = prev_post.short | default: prev_post.title %}
+      {% endif %}
+      <a href="{{ base_path }}{{ prev_post.url }}" class="pagination--pager{% if in_series %} blog-pager{% endif %}" title="{{ prev_post.title | markdownify | strip_html }}">{% if in_series %}<span class="blog-pager__dir">本系列上一篇</span><span class="blog-pager__title"><span class="blog-no">{{ prev_post.series_no }}</span><span class="blog-pager__text">{{ prev_label }}</span></span>{% else %}{{ site.data.ui-text[site.locale].pagination_previous | default: "Previous" }}{% endif %}</a>
     {% else %}
-      <a href="#" class="pagination--pager disabled">{{ site.data.ui-text[site.locale].pagination_previous | default: "Previous" }}</a>
+      <a href="#" class="pagination--pager{% if in_series %} blog-pager{% endif %} disabled">{% if in_series %}已是系列第一篇{% else %}{{ site.data.ui-text[site.locale].pagination_previous | default: "Previous" }}{% endif %}</a>
     {% endif %}
-    {% if page.next %}
-      <a href="{{ base_path }}{{ page.next.url }}" class="pagination--pager" title="{{ page.next.title | markdownify | strip_html }}">{{ site.data.ui-text[site.locale].pagination_next | default: "Next" }}</a>
+    {% if next_post %}
+      {% if in_series %}
+        {% assign next_label = next_post.short | default: next_post.title %}
+      {% endif %}
+      <a href="{{ base_path }}{{ next_post.url }}" class="pagination--pager{% if in_series %} blog-pager{% endif %}" title="{{ next_post.title | markdownify | strip_html }}">{% if in_series %}<span class="blog-pager__dir">本系列下一篇</span><span class="blog-pager__title"><span class="blog-no">{{ next_post.series_no }}</span><span class="blog-pager__text">{{ next_label }}</span></span>{% else %}{{ site.data.ui-text[site.locale].pagination_next | default: "Next" }}{% endif %}</a>
     {% else %}
-      <a href="#" class="pagination--pager disabled">{{ site.data.ui-text[site.locale].pagination_next | default: "Next" }}</a>
+      <a href="#" class="pagination--pager{% if in_series %} blog-pager{% endif %} disabled">{% if in_series %}已是系列最后一篇{% else %}{{ site.data.ui-text[site.locale].pagination_next | default: "Next" }}{% endif %}</a>
     {% endif %}
   </nav>
 {% endif %}

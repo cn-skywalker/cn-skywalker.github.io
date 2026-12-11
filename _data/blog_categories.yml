@@ -1,0 +1,19 @@
+# 博客分类。每篇文章 front matter 的 categories 只填其中一个 name。
+# slug 决定分类页地址 /posts/<slug>/；key 取 a–d，对应样式里的 .blog-cat--<key>
+# 和 _sass/theme/_default_light.scss、_default_dark.scss 中的配色变量。
+- name: "随机介质与输运理论"
+  slug: stochastic-media
+  key: a
+  description: "随机混合物中的粒子输运理论：弦长统计与系综平均、马尔可夫与非马尔可夫混合，以及 Pomraning 理论体系的阅读笔记与公式整理。"
+- name: "蒙特卡洛与随机射线法"
+  slug: monte-carlo
+  key: b
+  description: "蒙特卡洛方法与随机射线法的原理、实现和数值试验，含 OpenMC 随机射线功能的源码解析。"
+- name: "OpenMC 与程序工具"
+  slug: openmc-tools
+  key: c
+  description: "OpenMC 的使用与开发：编译安装、坐标体系、功能展开计数（FET），以及相关耦合程序和工具的配置记录。"
+- name: "科研杂谈"
+  slug: miscellany
+  key: d
+  description: "学术活动信息、读书与思考片段，以及不便归入前三类的短文。"

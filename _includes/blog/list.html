@@ -1,0 +1,37 @@
+{% comment %}按日期从新到旧排列；同一天的文章按 series_no 从小到大，无序号文章排在有序号文章之后，次序保持稳定。{% endcomment %}
+{% assign all = include.posts %}
+{% assign keys = "" %}
+{% for p in all %}
+{% assign d = p.date | date: "%Y%m%d%H%M%S" %}
+{% if p.series_no %}{% assign n = 99 | minus: p.series_no %}{% else %}{% assign n = 99 %}{% endif %}
+{% assign keys = keys | append: d | append: "-" | append: n | append: "|" | append: forloop.index0 | append: ";" %}
+{% endfor %}
+{% assign sorted = keys | split: ";" | sort | reverse %}
+{% assign years = "" %}
+{% assign cur = "" %}
+{% for s in sorted %}
+{% if s == "" %}{% continue %}{% endif %}
+{% assign i = s | split: "|" | last | plus: 0 %}
+{% assign p = all[i] %}
+{% assign y = p.date | date: "%Y" %}
+{% if y != cur %}{% assign cur = y %}{% assign years = years | append: y | append: ";" %}{% endif %}
+{% endfor %}
+{% assign year_list = years | split: ";" %}
+{% for y in year_list %}
+{% if y == "" %}{% continue %}{% endif %}
+{% assign n = 0 %}
+{% for p in all %}{% assign py = p.date | date: "%Y" %}{% if py == y %}{% assign n = n | plus: 1 %}{% endif %}{% endfor %}
+<section class="blog-year" data-year="{{ y }}">
+<h2 class="blog-year__title"><span>{{ y }}</span><span class="blog-year__count">{{ n }}</span></h2>
+{% for s in sorted %}
+{% if s == "" %}{% continue %}{% endif %}
+{% assign i = s | split: "|" | last | plus: 0 %}
+{% assign p = all[i] %}
+{% assign py = p.date | date: "%Y" %}{% if py == y %}
+{% assign cname = p.categories[0] %}
+{% assign cat = site.data.blog_categories | where_exp: "c", "c.name == cname" | first %}
+{% include blog/row.html post=p cat=cat %}
+{% endif %}
+{% endfor %}
+</section>
+{% endfor %}

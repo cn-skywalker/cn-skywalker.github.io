@@ -14,63 +14,95 @@ layout: default
   {% endunless %}
 {% endif %}
 
+{% comment %}文章正文若以与标题相同的 <h1> 开头，只输出其后的部分，避免页面出现两个一样的标题。{% endcomment %}
+{% assign body = content %}
+{% assign body_h1 = false %}
+{% if page.is_post %}
+  {% assign head = content | slice: 0, 3 %}
+  {% if head == "<h1" %}
+    {% assign parts = content | split: "</h1>" %}
+    {% if parts.size > 1 %}
+      {% assign inner = parts | first | split: ">" | last | strip %}
+      {% assign title_text = page.title | strip %}
+      {% assign inner_squash = inner | remove: " " %}
+      {% assign title_squash = title_text | remove: " " %}
+      {% comment %}标题相同，或一方只是另一方加上前后缀（如多一个"（待整理）"）时，都视为重复。{% endcomment %}
+      {% if inner == title_text or inner_squash == title_squash or title_squash contains inner_squash or inner_squash contains title_squash %}
+        {% assign body = parts | slice: 1, 999 | join: "</h1>" %}
+      {% endif %}
+    {% endif %}
+  {% endif %}
+{% endif %}
+{% comment %}正文里仍有 <h1>，说明文章用一级标题划分章节，样式上把各级标题降一级显示。{% endcomment %}
+{% if body contains "<h1" %}
+  {% assign body_h1 = true %}
+{% endif %}
+
 <div id="main" role="main">
   {% include sidebar.html %}
 
-  <article class="page" itemscope itemtype="http://schema.org/CreativeWork">
+  <article class="page{% if body_h1 %} page--h1-sections{% endif %}" itemscope itemtype="http://schema.org/CreativeWork">
     {% if page.title %}<meta itemprop="headline" content="{{ page.title | markdownify | strip_html | strip_newlines | escape_once }}">{% endif %}
     {% if page.excerpt %}<meta itemprop="description" content="{{ page.excerpt | markdownify | strip_html | strip_newlines | escape_once }}">{% endif %}
     {% if page.date %}<meta itemprop="datePublished" content="{{ page.date | date: "%B %d, %Y" }}">{% endif %}
-    {% if page.modified %}<meta itemprop="dateModified" content="{{ page.modified | date: "%B %d, %Y" }}">{% endif %}
+    {% if page.modified %}<meta itemprop="dateModified" content="{{ page.modified | date: "%Y-%m-%d" }}">{% endif %}
 
     <div class="page__inner-wrap">
       {% unless page.header.overlay_color or page.header.overlay_image %}
         <header>
           {% if page.title %}<h1 class="page__title" itemprop="headline">{{ page.title | markdownify | remove: "<p>" | remove: "</p>" }}</h1>{% endif %}
-          {% if page.read_time %}
+          {% if page.is_post %}
+            {% include blog/meta.html %}
+          {% elsif page.read_time %}
             <p class="page__meta"><i class="fa fa-clock" aria-hidden="true"></i> {% include read-time.html %}</p>
           {% endif %}
         {% if page.modified %}
-          <p class="page__date"><strong><i class="fa fa-fw fa-calendar" aria-hidden="true"></i> {{ site.data.ui-text[site.locale].date_label | default: "Published:" }}</strong> <time datetime="{{ page.modified | date: "%Y-%m-%d" }}">{{ page.modified | date: "%B %d, %Y" }}</time></p>
+          <p class="page__date"><strong><i class="fa fa-fw fa-calendar" aria-hidden="true"></i> 更新于：</strong> <time datetime="{{ page.modified | date: "%Y-%m-%d" }}">{{ page.modified | date: "%Y-%m-%d" }}</time></p>
         {% endif %}
         
         {% if page.collection == 'teaching' %}
           <p> {{ page.type }}, <i>{{ page.venue }}</i>, {{ page.date | default: "1900-01-01" | date: "%Y" }} </p>
         {% elsif page.venue and page.date %}
-          <p>Published in <i>{{ page.venue }}</i>, {{ page.date | default: "1900-01-01" | date: "%Y" }} </p>
-        {% elsif page.date %}
-          <p class="page__date"><strong><i class="fa fa-fw fa-calendar" aria-hidden="true"></i> {{ site.data.ui-text[site.locale].date_label | default: "Published:" }}</strong> <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | default: "1900-01-01" | date: "%B %d, %Y" }}</time></p>
+          <p>发表于 <i>{{ page.venue }}</i>, {{ page.date | default: "1900-01-01" | date: "%Y" }} </p>
+        {% elsif page.date and page.is_post != true %}
+          <p class="page__date"><strong><i class="fa fa-fw fa-calendar" aria-hidden="true"></i> {{ site.data.ui-text[site.locale].date_label | default: "Published:" }}</strong> <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | default: "1900-01-01" | date: "%Y-%m-%d" }}</time></p>
         {% endif %}    
         </header>
       {% endunless %}
 
+      {% if page.is_post and page.series %}
+        {% include blog/series-box.html %}
+      {% endif %}
+
       <section class="page__content" itemprop="text">
-        {{ content }}
+        {{ body }}
 
         {% if page.citation and page.paperurl and page.slidesurl and page.bibtexurl %}
-          <p style="font-size: smaller">Recommended citation: {{ page.citation }}<br /><a href="{{ page.paperurl }}">Download Paper</a> | <a href="{{ page.slidesurl }}">Download Slides</a> | <a href="{{ page.bibtexurl }}">Download Bibtex</a></p>
+          <p style="font-size: smaller">引用格式： {{ page.citation }}<br /><a href="{{ page.paperurl }}">论文全文</a> | <a href="{{ page.slidesurl }}">报告幻灯片</a> | <a href="{{ page.bibtexurl }}">BibTeX</a></p>
         {% elsif page.citation and page.paperurl and page.slidesurl %}
-          <p style="font-size: smaller">Recommended citation: {{ page.citation }}<br /><a href="{{ page.paperurl }}">Download Paper</a> | <a href="{{ page.slidesurl }}">Download Slides</a></p>
+          <p style="font-size: smaller">引用格式： {{ page.citation }}<br /><a href="{{ page.paperurl }}">论文全文</a> | <a href="{{ page.slidesurl }}">报告幻灯片</a></p>
         {% elsif page.citation and page.paperurl and page.bibtexurl %}
-          <p style="font-size: smaller">Recommended citation: {{ page.citation }}<br /><a href="{{ page.paperurl }}">Download Paper</a> | <a href="{{ page.bibtexurl }}">Download Bibtex</a></p>
+          <p style="font-size: smaller">引用格式： {{ page.citation }}<br /><a href="{{ page.paperurl }}">论文全文</a> | <a href="{{ page.bibtexurl }}">BibTeX</a></p>
         {% elsif page.citation and page.paperurl %}
-          <p style="font-size: smaller">Recommended citation: {{ page.citation }}<br /><a href="{{ page.paperurl }}">Download Paper</a></p>
+          <p style="font-size: smaller">引用格式： {{ page.citation }}<br /><a href="{{ page.paperurl }}">论文全文</a></p>
         {% elsif page.citation and page.slidesurl and page.bibtexurl %}
-          <p style="font-size: smaller">Recommended citation: {{ page.citation }}<br /><a href="{{ page.slidesurl }}">Download Slides</a> | <a href="{{ page.bibtexurl }}">Download Bibtex</a></p>
+          <p style="font-size: smaller">引用格式： {{ page.citation }}<br /><a href="{{ page.slidesurl }}">报告幻灯片</a> | <a href="{{ page.bibtexurl }}">BibTeX</a></p>
         {% elsif page.citation and page.slidesurl %}
-          <p style="font-size: smaller">Recommended citation: {{ page.citation }}<br /><a href="{{ page.slidesurl }}">Download Slides</a></p>
+          <p style="font-size: smaller">引用格式： {{ page.citation }}<br /><a href="{{ page.slidesurl }}">报告幻灯片</a></p>
         {% elsif page.slidesurl and page.bibtexurl %}
-          <p style="font-size: smaller"><a href="{{ page.slidesurl }}">Download Slides</a> | <a href="{{ page.bibtexurl }}">Download Bibtex</a></p>
+          <p style="font-size: smaller"><a href="{{ page.slidesurl }}">报告幻灯片</a> | <a href="{{ page.bibtexurl }}">BibTeX</a></p>
         {% elsif page.paperurl and page.bibtexurl %}
-          <p style="font-size: smaller"><a href="{{ page.paperurl }}">Download Paper</a> | <a href="{{ page.bibtexurl }}">Download Bibtex</a></p>
+          <p style="font-size: smaller"><a href="{{ page.paperurl }}">论文全文</a> | <a href="{{ page.bibtexurl }}">BibTeX</a></p>
+        {% elsif page.paperurl %}
+          <p style="font-size: smaller"><a href="{{ page.paperurl }}">论文全文</a></p>
         {% elsif page.citation and page.bibtexurl %}
-          <p style="font-size: smaller">Recommended citation: {{ page.citation }}<br /><a href="{{ page.bibtexurl }}">Download Bibtex</a></p>
+          <p style="font-size: smaller">引用格式： {{ page.citation }}<br /><a href="{{ page.bibtexurl }}">BibTeX</a></p>
         {% elsif page.citation %}
-          <p style="font-size: smaller">Recommended citation: {{ page.citation }}</p>
+          <p style="font-size: smaller">引用格式： {{ page.citation }}</p>
         {% elsif page.slidesurl %}
-          <p style="font-size: smaller"><a href="{{ page.slidesurl }}">Download Slides</a></p>
+          <p style="font-size: smaller"><a href="{{ page.slidesurl }}">报告幻灯片</a></p>
         {% elsif page.bibtexurl %}
-          <p style="font-size: smaller"><a href="{{ page.bibtexurl }}">Download Bibtex</a></p>
+          <p style="font-size: smaller"><a href="{{ page.bibtexurl }}">BibTeX</a></p>
         {% endif %}
 
         {% if page.link %}<div><a href="{{ page.link }}" class="btn">{{ site.data.ui-text[site.locale].ext_link_label | default: "Direct Link" }}</a></div>{% endif %}
@@ -93,17 +125,11 @@ layout: default
     {% endif %}
   </article>
 
-  {% comment %}<!-- only show related on a post page when not disabled -->{% endcomment %}
-  {% if page.id and page.related and site.related_posts.size > 0 %}
-    <div class="page__related">
-      {% if site.data.ui-text[site.locale].related_label %}
-        <h4 class="page__related-title">{{ site.data.ui-text[site.locale].related_label | default: "You May Also Enjoy" }}</h4>
-      {% endif %}
-      <div class="grid__wrapper">
-        {% for post in site.related_posts limit:4 %}
-          {% include archive-single.html type="grid" %}
-        {% endfor %}
-      </div>
-    </div>
+  {% comment %}文章页底部：同分类的最新文章，再由 related.html 排除同一系列的篇目，取 4 篇。{% endcomment %}
+  {% if page.is_post and page.related and page.categories[0] %}
+    {% assign related_posts = site.posts | where_exp: "p", "p.categories contains page.categories[0] and p.url != page.url" %}
+    {% if related_posts.size > 0 %}
+      {% include blog/related.html %}
+    {% endif %}
   {% endif %}
 </div>

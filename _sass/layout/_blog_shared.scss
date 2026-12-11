@@ -1,0 +1,106 @@
+/* ==========================================================================
+   BLOG SHARED
+   Category colors, badges and chips used by both the blog index (_blog.scss)
+   and the article page (_article.scss). The colors themselves are defined as
+   CSS variables in _sass/theme/_default_light.scss and _default_dark.scss,
+   so they follow the manual theme toggle.
+   ========================================================================== */
+
+/*
+   Category colors
+   ========================================================================== */
+
+/* Each key letter maps --cat-fg / --cat-bg to one category color */
+.blog-cat--a {
+  --cat-fg: var(--blog-cat-a-fg);
+  --cat-bg: var(--blog-cat-a-bg);
+}
+
+.blog-cat--b {
+  --cat-fg: var(--blog-cat-b-fg);
+  --cat-bg: var(--blog-cat-b-bg);
+}
+
+.blog-cat--c {
+  --cat-fg: var(--blog-cat-c-fg);
+  --cat-bg: var(--blog-cat-c-bg);
+}
+
+.blog-cat--d {
+  --cat-fg: var(--blog-cat-d-fg);
+  --cat-bg: var(--blog-cat-d-bg);
+}
+
+/*
+   Category badge
+   ========================================================================== */
+
+.blog-badge {
+  display: inline-block;
+  padding: 0.08em 0.7em;
+  border-radius: 999px;
+  background: var(--cat-bg);
+  color: var(--cat-fg);
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.7;
+  white-space: nowrap;
+  text-decoration: none;
+  vertical-align: 0.1em;
+
+  &:visited {
+    color: var(--cat-fg);
+  }
+
+  &:hover {
+    color: var(--cat-fg);
+    text-decoration: none;
+    box-shadow: inset 0 0 0 1px var(--cat-fg);
+  }
+}
+
+/*
+   Tag chip
+   ========================================================================== */
+
+.blog-tagchip {
+  display: inline-block;
+  margin: 0 0.4em 0.4em 0;
+  padding: 0.08em 0.75em;
+  border: 1px solid var(--global-border-color);
+  border-radius: 999px;
+  background: var(--blog-base-bg);
+  color: var(--global-text-color);
+  font-size: 0.8125rem;
+  line-height: 1.7;
+  text-decoration: none;
+
+  &:visited {
+    color: var(--global-text-color);
+  }
+
+  &:hover {
+    color: var(--global-link-color);
+    border-color: var(--global-link-color);
+    text-decoration: none;
+  }
+}
+
+/*
+   Series part number
+   ========================================================================== */
+
+.blog-no {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  width: 1.7em;
+  height: 1.7em;
+  border-radius: 50%;
+  background: var(--cat-bg);
+  color: var(--cat-fg);
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1;
+}

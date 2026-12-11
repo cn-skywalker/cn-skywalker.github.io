@@ -7,10 +7,10 @@ author_profile: true
 
 {% if site.talkmap_link == true %}
 
-<p style="text-decoration:underline;"><a href="/talkmap.html">See a map of all the places I've given a talk!</a></p>
+<p><a href="/talkmap.html">查看历次学术报告的地点分布</a></p>
 
 <div style="margin: 1.5rem 0;">
-  <iframe src="/talkmap/map.html" title="Talk map" style="width: 100%; height: 520px; border: 1px solid #e5e7eb; border-radius: 8px;"></iframe>
+  <iframe src="/talkmap/map.html" title="学术报告地点地图" style="width: 100%; height: min(520px, 100vw); border: 1px solid var(--global-border-color); border-radius: 8px;"></iframe>
 </div>
 
 {% endif %}

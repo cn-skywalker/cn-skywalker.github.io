@@ -1,0 +1,433 @@
+/* ==========================================================================
+   ARTICLE
+   Styles of the article (post) page: meta line, series box, taxonomy and
+   in-series pagination. Colors come from CSS variables only, so both the
+   light and the dark theme are covered.
+   ========================================================================== */
+
+/*
+   Meta line under the title
+   ========================================================================== */
+
+.page .page__inner-wrap .page__meta.blog-meta {
+  /* the theme floats .page__meta; undo it here so the series box does not slide under it */
+  float: none;
+  clear: none;
+  width: auto;
+  margin-top: 0.35em;
+  color: var(--blog-muted);
+  font-size: 0.875rem;
+  line-height: 1.8;
+}
+
+
+/*
+   Posts that use level-1 headings for their sections
+   ========================================================================== */
+
+/* The page title stays the only prominent heading: section headings that were
+   written as <h1> get the size and the rule the theme gives to <h2>, and the
+   lower levels follow with one step of spacing between them. */
+.page--h1-sections .page__content h1 {
+  margin-top: 2em;
+  font-size: $type-size-4;
+  padding-bottom: 0.5em;
+  border-bottom: 1px solid var(--global-border-color);
+}
+
+.page--h1-sections .page__content h2 {
+  font-size: $type-size-5;
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.page--h1-sections .page__content h3 {
+  font-size: 0.9em;
+}
+
+
+/*
+   Series box
+   ========================================================================== */
+
+.blog-series-box {
+  margin: 0.4em 0 1.6em;
+  padding: 12px 16px;
+  border: 1px solid var(--global-border-color);
+  border-left: 3px solid var(--cat-fg);
+  border-radius: 8px;
+  background: var(--blog-surface);
+
+  a {
+    text-decoration: none;
+  }
+}
+
+.blog-series-box__title {
+  margin: 0 0 4px;
+  color: var(--global-text-color);
+  font-size: 0.9375rem;
+  line-height: 1.6;
+
+  strong {
+    font-weight: bold;
+  }
+}
+
+.blog-series-box__label {
+  color: var(--blog-muted);
+  font-size: 0.8125rem;
+  font-weight: normal;
+}
+
+.blog-series-box__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.blog-series-box__item {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6em;
+  min-height: 26px;
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+/* 过长的标题换行显示，不截断 */
+.blog-series-box__item a,
+.blog-series-box__text {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.blog-series-box__item a {
+  color: var(--global-text-color);
+
+  &:hover {
+    color: var(--global-link-color-hover);
+    text-decoration: underline;
+  }
+}
+
+.blog-series-box__item.is-current {
+
+  .blog-series-box__text {
+    color: var(--cat-fg);
+    font-weight: bold;
+  }
+}
+
+.blog-series-box__here {
+  flex: 0 0 auto;
+  margin-left: 0.2em;
+  padding: 0 0.5em;
+  border-radius: 999px;
+  background: var(--cat-bg);
+  color: var(--cat-fg);
+  font-size: 0.6875rem;
+  line-height: 1.6;
+}
+
+
+/*
+   Category and tags at the end of the article
+   ========================================================================== */
+
+.page__meta .blog-taxonomy {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4em;
+}
+
+.page__meta .blog-taxonomy__label {
+  margin-left: 0.3em;
+  color: var(--blog-muted);
+  font-size: 0.8125rem;
+}
+
+/* footer.page__meta sets `a { color: inherit }`, which would override the badge color */
+.page__meta a.blog-badge,
+.page__meta a.blog-badge:visited {
+  color: var(--cat-fg);
+}
+
+.page__meta a.blog-badge:hover {
+  color: var(--cat-fg);
+  text-decoration: none;
+}
+
+.page__meta a.blog-tagchip,
+.page__meta a.blog-tagchip:visited {
+  color: var(--global-text-color);
+}
+
+.page__meta a.blog-tagchip:hover {
+  color: var(--global-link-color);
+  text-decoration: none;
+}
+
+
+/*
+   Previous / next within a series
+   ========================================================================== */
+
+.pagination--pager.blog-pager {
+  display: block;
+  padding: 0.75em 1em;
+  font-weight: normal;
+  line-height: 1.5;
+}
+
+.blog-pager__dir {
+  display: block;
+  color: var(--blog-muted);
+  font-size: 0.8125rem;
+}
+
+.blog-pager__title {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  margin-top: 2px;
+  font-size: 0.9375rem;
+  font-weight: bold;
+}
+
+.blog-pager__text {
+  display: block;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.blog-pager.disabled .blog-pager__dir {
+  color: inherit;
+}
+
+/* the theme colors pager links almost grey; make clickable ones readable */
+.pagination .pagination--pager {
+  color: var(--global-text-color);
+  border-color: var(--global-border-color);
+
+  &:hover {
+    color: var(--global-link-color);
+  }
+}
+
+.pagination .pagination--pager.disabled {
+  color: var(--global-text-color-light);
+  cursor: default;
+
+  &:hover {
+    color: var(--global-text-color-light);
+  }
+}
+
+.pagination .pagination--pager.blog-pager {
+
+  .blog-pager__dir {
+    color: var(--blog-muted);
+  }
+
+  .blog-no {
+    color: var(--global-text-color);
+  }
+
+  &:hover .blog-pager__text {
+    color: var(--global-link-color);
+  }
+
+  &.disabled {
+
+    .blog-pager__dir,
+    .blog-no,
+    &:hover .blog-pager__text {
+      color: var(--global-text-color-light);
+    }
+  }
+}
+
+
+/*
+   Body text: line-height friendlier to Chinese reading
+   ========================================================================== */
+
+.page__content p,
+.page__content li {
+  line-height: 1.7;
+}
+
+/* narrow screens: stack the two buttons instead of squeezing them into half the width */
+@media (max-width: 768px) {
+
+  .pagination .pagination--pager.blog-pager {
+    float: none;
+    width: 100%;
+    margin-bottom: 0.5em;
+    border-radius: $border-radius;
+  }
+}
+
+/*
+   Related articles at the end of a post
+   ========================================================================== */
+
+.blog-related-wrap {
+  clear: both;
+}
+
+.blog-related {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+
+  @media (min-width: 768px) {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.blog-related__item {
+  padding: 12px 14px;
+  border: 1px solid var(--global-border-color);
+  border-radius: 8px;
+  background: var(--blog-surface);
+}
+
+.blog-related__date {
+  display: block;
+  color: var(--blog-muted);
+  font-size: 0.75rem;
+  line-height: 1.6;
+}
+
+.blog-related__title {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  color: var(--global-text-color);
+  font-size: 0.9375rem;
+  font-weight: bold;
+  line-height: 1.5;
+  text-decoration: none;
+
+  &:visited {
+    color: var(--global-text-color);
+  }
+
+  &:hover {
+    color: var(--global-link-color);
+    text-decoration: none;
+  }
+}
+
+.blog-related__series {
+  color: var(--blog-muted);
+  font-size: 0.8125rem;
+  font-weight: normal;
+}
+
+.blog-related__name {
+  min-width: 0;
+}
+
+.blog-related__excerpt {
+  display: -webkit-box;
+  margin: 4px 0 0;
+  overflow: hidden;
+  color: var(--blog-muted);
+  font-size: 0.8125rem;
+  line-height: 1.6;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+
+/*
+   WeChat QR share dialog
+   ========================================================================== */
+
+/* The markup and the script live in _includes/social-share.html. The dialog is
+   hidden unless the script adds .is-visible to it. */
+.wechat-qr-modal {
+  position: fixed;
+  z-index: 1000;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 1em;
+
+  &.is-visible {
+    display: flex;
+  }
+}
+
+.wechat-qr-modal__backdrop {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  background: rgba(0, 0, 0, 0.55);
+}
+
+.wechat-qr-modal__content {
+  position: relative;
+  z-index: 1;
+  max-width: 20em;
+  padding: 1.75em 1.5em 1.25em;
+  border-radius: 10px;
+  background: var(--global-bg-color);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+  text-align: center;
+}
+
+.wechat-qr-modal__title {
+  margin: 0 0 0.75em;
+  font-size: 1rem;
+  color: var(--global-text-color);
+}
+
+.wechat-qr-modal__image {
+  display: block;
+  width: 240px;
+  max-width: 100%;
+  margin: 0 auto 0.75em;
+  background: #fff;
+}
+
+.wechat-qr-modal__desc {
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: var(--blog-muted);
+}
+
+.wechat-qr-modal__close {
+  position: absolute;
+  top: 0.3em;
+  right: 0.6em;
+  padding: 0.1em 0.45em;
+  border: none;
+  background: transparent;
+  color: var(--blog-muted);
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+
+  &:hover {
+    color: var(--global-text-color);
+  }
+}
+
+/* 禁止背景页面滚动 */
+body.wechat-qr-open {
+  overflow: hidden;
+}

@@ -1,17 +1,44 @@
+{% comment %}
+  阅读时长：按正文字符数估算，每 400 字符约 1 分钟，最少 1 分钟。
+  统计前先去掉代码块和公式源码，只数读者真正要读的文字。
+  post 优先于 page，两处都保留，便于在归档列表等处复用。
+{% endcomment %}
+
 {% if post.read_time %}
-  {% assign words = post.content | strip_html | number_of_words %}
+  {% assign rt_src = post.content %}
 {% elsif page.read_time %}
-  {% assign words = page.content | strip_html | number_of_words %}
+  {% assign rt_src = page.content %}
 {% endif %}
 
-{% if site.words_per_minute %}
-  {% if words < 180 %}
-	  {{ site.data.ui-text[site.locale].less_than | default: "less than" }} 1 {{ site.data.ui-text[site.locale].minute_read | default: "minute read" }}
-	{% elsif words < 360 %}
-	  1 {{ site.data.ui-text[site.locale].minute_read | default: "minute read" }}
-	{% else %}
-	  {{ words | divided_by:site.words_per_minute }} {{ site.data.ui-text[site.locale].minute_read | default: "minute read" }}
-	{% endif %}
-{% else %}
-  {{ site.data.ui-text[site.locale].undefined_wpm | "Undefined parameter words_per_minute at _config.yml" }}
+{% if rt_src %}
+  {% comment %}1. 去掉代码块：<pre 之前的内容保留，其余到 </pre> 为止的部分丢弃。{% endcomment %}
+  {% assign rt_parts = rt_src | split: "<pre" %}
+  {% assign rt_nopre = "" %}
+  {% for chunk in rt_parts %}
+    {% if forloop.first %}
+      {% assign rt_nopre = rt_nopre | append: chunk %}
+    {% else %}
+      {% assign rt_chunk = chunk | split: "</pre>" | last %}
+      {% assign rt_nopre = rt_nopre | append: rt_chunk %}
+    {% endif %}
+  {% endfor %}
+
+  {% comment %}2. 去掉公式：按 $$ 切开后，奇数位置的片段是公式源码。{% endcomment %}
+  {% assign rt_pieces = rt_nopre | split: "$$" %}
+  {% assign rt_nomath = "" %}
+  {% for piece in rt_pieces %}
+    {% assign rt_odd = forloop.index0 | modulo: 2 %}
+    {% if rt_odd == 0 %}
+      {% assign rt_nomath = rt_nomath | append: piece %}
+    {% endif %}
+  {% endfor %}
+
+  {% comment %}3. 数字符并折算成分钟。{% endcomment %}
+  {% assign rt_text = rt_nomath | strip_html | strip_newlines | remove: " " | remove: "　" %}
+  {% assign rt_chars = rt_text | size %}
+  {% assign rt_mins = rt_chars | divided_by: 400.0 | ceil %}
+  {% if rt_mins < 1 %}
+    {% assign rt_mins = 1 %}
+  {% endif %}
+  约 {{ rt_mins }} 分钟
 {% endif %}

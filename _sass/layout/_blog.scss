@@ -1,0 +1,563 @@
+/* ==========================================================================
+   BLOG INDEX
+   Styles of the blog index (/posts/), the category pages (/posts/<slug>/)
+   and the recent posts list on the home page. Colors come from CSS variables
+   (see _themes.scss and _blog_shared.scss), so nothing is hard-coded here.
+
+   Row styles (.blog-item*) are written without the .blog scope because the
+   same markup is reused inside .page__content on the home page.
+   ========================================================================== */
+
+/* 日期列取内容的宽度（日期是等宽数字，各行宽度一致，标题列自然对齐） */
+$blog-date-column: max-content;
+$blog-date-gap: 1.25em;
+
+/*
+   Scope
+   ========================================================================== */
+
+.blog {
+  margin-bottom: 2em;
+
+  /* 主题给 .archive 的所有链接加了下划线，这里统一去掉 */
+  a {
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: none;
+    }
+  }
+
+  /* 网格元素的 display 会盖掉 hidden 属性 */
+  [hidden] {
+    display: none !important;
+  }
+}
+
+/*
+   Page header
+   ========================================================================== */
+
+.blog-head {
+  margin-bottom: 1.5em;
+}
+
+.blog-lead {
+  margin: 0.75em 0 0;
+  font-size: 0.9375rem;
+  color: var(--blog-muted);
+}
+
+.blog-desc {
+  max-width: 46em;
+  margin: 0.5em 0 0;
+  font-size: 0.9375rem;
+  line-height: 1.7;
+  color: var(--global-text-color);
+}
+
+.blog-back {
+  display: inline-block;
+  margin-top: 0.75em;
+  font-size: 0.875rem;
+  color: var(--blog-muted);
+
+  &:visited {
+    color: var(--blog-muted);
+  }
+
+  &:hover {
+    color: var(--global-link-color);
+  }
+}
+
+/*
+   Toolbar: category chips + search + tags toggle
+   ========================================================================== */
+
+.blog-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin-bottom: 1em;
+  padding-bottom: 0.75em;
+  border-bottom: 1px solid var(--blog-hairline);
+}
+
+.blog-cats {
+  display: flex;
+  flex: 0 1 auto;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-right: auto;
+}
+
+.blog-tools {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+}
+
+.blog-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  padding: 0.2em 0.85em;
+  border: 1px solid var(--global-border-color);
+  border-radius: 999px;
+  background: var(--blog-base-bg);
+  color: var(--global-text-color);
+  font-family: $sans-serif;
+  font-size: 0.875rem;
+  line-height: 1.6;
+  white-space: nowrap;
+  transition: border-color 0.15s, color 0.15s, background-color 0.15s;
+
+  &:visited {
+    color: var(--global-text-color);
+  }
+
+  &:hover,
+  &:focus-visible {
+    border-color: var(--cat-fg);
+    color: var(--cat-fg);
+  }
+
+  /* 当前页对应的按钮 */
+  &.is-active {
+    border-color: var(--cat-fg);
+    background: var(--cat-bg);
+    color: var(--cat-fg);
+    font-weight: 600;
+  }
+}
+
+/* “全部”按钮：主题色描边和文字，面板底色 */
+.blog-chip--all {
+  --cat-fg: var(--global-base-color);
+  --cat-bg: var(--blog-surface);
+}
+
+.blog-chip__count {
+  font-size: 0.75rem;
+  font-weight: 400;
+  color: var(--blog-muted);
+  font-variant-numeric: tabular-nums;
+
+  .blog-chip.is-active & {
+    color: var(--cat-fg);
+  }
+}
+
+.blog-search {
+  position: relative;
+  display: flex;
+  align-items: center;
+
+  .fa-search {
+    position: absolute;
+    left: 0.8em;
+    color: var(--blog-muted);
+    font-size: 0.875rem;
+    pointer-events: none;
+  }
+
+  input[type="search"] {
+    box-sizing: border-box;
+    width: 11em;
+    margin: 0;
+    padding: 0.25em 0.9em 0.25em 2.1em;
+    border: 1px solid var(--global-border-color);
+    border-radius: 999px;
+    background: var(--blog-base-bg);
+    color: var(--global-text-color);
+    font-family: $sans-serif;
+    font-size: 0.875rem;
+    line-height: 1.6;
+    outline: none;
+    -webkit-appearance: none;
+    appearance: none;
+    transition: border-color 0.15s;
+
+    &::placeholder {
+      color: var(--blog-muted);
+      opacity: 1;
+    }
+
+    &:focus {
+      border-color: var(--global-base-color);
+    }
+
+    /* 去掉 WebKit 搜索框自带的清除按钮 */
+    &::-webkit-search-cancel-button,
+    &::-webkit-search-decoration {
+      -webkit-appearance: none;
+      appearance: none;
+    }
+  }
+}
+
+.blog-tags-toggle,
+.blog-clear {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.2em 0.85em;
+  border: 1px solid var(--global-border-color);
+  border-radius: 999px;
+  background: var(--blog-base-bg);
+  color: var(--global-text-color);
+  font-family: $sans-serif;
+  font-size: 0.875rem;
+  line-height: 1.6;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: border-color 0.15s, color 0.15s, background-color 0.15s;
+
+  &:hover,
+  &:focus-visible {
+    border-color: var(--global-base-color);
+    color: var(--global-base-color);
+  }
+}
+
+.blog-tags-toggle[aria-expanded="true"] {
+  border-color: var(--global-base-color);
+  background: var(--blog-surface);
+  color: var(--global-base-color);
+}
+
+/*
+   Tags panel
+   ========================================================================== */
+
+.blog-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 1em;
+  padding: 12px 14px;
+  border-radius: 8px;
+  background: var(--blog-surface);
+}
+
+.blog-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  padding: 0.1em 0.75em;
+  border: 1px solid var(--global-border-color);
+  border-radius: 999px;
+  background: var(--blog-base-bg);
+  color: var(--global-text-color);
+  font-size: 0.8125rem;
+  line-height: 1.7;
+  white-space: nowrap;
+  transition: border-color 0.15s, color 0.15s, background-color 0.15s;
+
+  &:visited {
+    color: var(--global-text-color);
+  }
+
+  &:hover,
+  &:focus-visible {
+    border-color: var(--global-base-color);
+    color: var(--global-base-color);
+  }
+
+  &.is-active {
+    border-color: var(--global-base-color);
+    background: var(--global-base-color);
+    color: var(--blog-base-bg);
+  }
+}
+
+.blog-tag__count {
+  font-size: 0.75rem;
+  color: var(--blog-muted);
+  font-variant-numeric: tabular-nums;
+
+  .blog-tag.is-active & {
+    color: var(--blog-base-bg);
+  }
+}
+
+/*
+   Status line and empty state
+   ========================================================================== */
+
+.blog-status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5em 0.75em;
+  margin: 0 0 1em;
+  font-size: 0.875rem;
+  color: var(--blog-muted);
+}
+
+.blog-empty {
+  margin: 0 0 1em;
+  padding: 2em 1em;
+  border-radius: 8px;
+  background: var(--blog-surface);
+  font-size: 0.9375rem;
+  text-align: center;
+  color: var(--blog-muted);
+}
+
+/*
+   Section titles: text with a hairline running to the right edge
+   ========================================================================== */
+
+.blog-section-title,
+.blog-year__title {
+  display: flex;
+  align-items: center;
+  gap: 0.75em;
+  margin: 1.75em 0 0.75em;
+  padding: 0;
+  font-family: $global-font-family;
+  font-size: 1.0625rem;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--global-text-color);
+
+  &::after {
+    content: "";
+    flex: 1 1 auto;
+    height: 1px;
+    background: var(--blog-hairline);
+  }
+}
+
+.blog-year__count {
+  font-size: 0.8125rem;
+  font-weight: 400;
+  color: var(--blog-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/*
+   Series cards
+   ========================================================================== */
+
+.blog-series-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 16px;
+}
+
+.blog-series-card {
+  box-sizing: border-box;
+  min-width: 0;
+  padding: 14px 16px 14px 18px;
+  border: 1px solid var(--global-border-color);
+  border-left: 3px solid var(--cat-fg, var(--global-base-color));
+  border-radius: 10px;
+  background: var(--blog-base-bg);
+}
+
+.blog-series-card__title {
+  margin: 0;
+  font-size: 1.0625rem;
+  line-height: 1.4;
+  color: var(--global-text-color);
+}
+
+.blog-series-card__meta {
+  margin: 0.25em 0 0;
+  font-size: 0.8125rem;
+  color: var(--blog-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.blog-series-card__list {
+  margin: 0.6em 0 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    display: flex;
+    align-items: baseline;
+    gap: 0.5em;
+    padding: 0.2em 0;
+  }
+}
+
+.blog-series-card__link {
+  color: var(--global-text-color);
+
+  &:visited {
+    color: var(--global-text-color);
+  }
+
+  &:hover {
+    color: var(--global-link-color);
+  }
+}
+
+/* 分类查不到时序号圆点没有配色，退回主题色 */
+.blog-no--plain {
+  --cat-fg: var(--blog-base-bg);
+  --cat-bg: var(--global-base-color);
+}
+
+/*
+   Post rows
+   ========================================================================== */
+
+.blog-item {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 0 12px;
+  padding: 8px;
+  border-bottom: 1px solid var(--blog-hairline);
+  border-radius: 6px;
+  font-size: 0.8125rem; /* 日期列宽以这个字号计 */
+  transition: background-color 0.15s;
+
+  &:hover {
+    background-color: var(--blog-row-hover);
+  }
+
+  /* 年份区块的最后一行不画分隔线 */
+  .blog-year > &:last-child {
+    border-bottom: none;
+  }
+
+  /* 首页正文区的主题样式会给链接加下划线，这里去掉 */
+  a {
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: none;
+    }
+  }
+}
+
+.blog-item__link {
+  display: grid;
+  grid-template-columns: $blog-date-column minmax(0, 1fr);
+  gap: 0 $blog-date-gap;
+  align-items: baseline;
+  min-width: 0;
+}
+
+.blog-item__date {
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: var(--blog-muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.blog-item__text-wrap {
+  min-width: 0;
+  line-height: 1.5;
+}
+
+.blog-item__text {
+  font-size: 1.0625rem;
+  line-height: 1.5;
+  color: var(--global-text-color);
+  overflow-wrap: anywhere;
+}
+
+.blog-item__series {
+  margin-right: 0.5em;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: var(--blog-muted);
+}
+
+.blog-item .blog-no {
+  margin-right: 0.5em;
+  vertical-align: baseline;
+}
+
+/* 悬停或键盘聚焦时标题变色 */
+.blog-item__link:hover,
+.blog-item__link:focus-visible {
+
+  .blog-item__text,
+  .blog-item__series {
+    color: var(--global-link-color);
+  }
+}
+
+.blog-item__link:focus-visible {
+  outline: thin dotted;
+  outline-offset: 2px;
+}
+
+.blog-item > .blog-badge {
+  justify-self: end;
+}
+
+.blog-recent {
+  margin-bottom: 1.3em;
+
+  .blog-item:last-child {
+    border-bottom: none;
+  }
+}
+
+/*
+   Phones
+   ========================================================================== */
+
+@include breakpoint(max-width $small) {
+  /* 第一行：日期与分类徽章；第二行：标题，占满整行 */
+  .blog-item {
+    grid-template-columns: max-content minmax(0, 1fr);
+    gap: 5px 10px;
+  }
+
+  /* 链接本身不再排成两列，让日期和标题直接落在行网格里 */
+  .blog-item__link {
+    display: contents;
+  }
+
+  .blog-item__date {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .blog-item__text-wrap {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+
+  .blog-item > .blog-badge {
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: start;
+  }
+
+  .blog-series-card {
+    padding: 10px 12px 10px 14px;
+  }
+
+  .blog-series-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .blog-cats,
+  .blog-tools {
+    flex: 1 1 100%;
+    min-width: 0;
+  }
+
+  .blog-search {
+    flex: 1 1 auto;
+
+    input[type="search"] {
+      width: 100%;
+    }
+  }
+}

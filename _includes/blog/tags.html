@@ -1,0 +1,24 @@
+{% assign seen = "" %}
+{% assign keys = "" %}
+{% for p in include.posts %}
+{% for t in p.tags %}
+{% assign t2 = "|" | append: t | append: "|" %}
+{% if seen contains t2 %}
+{% else %}
+{% assign seen = seen | append: t2 %}
+{% assign n = include.posts | where_exp: "p", "p.tags contains t" | size %}
+{% assign inv = 10000 | minus: n %}
+{% assign k = inv | append: "0000" | slice: 0, 4 | append: "|" | append: t %}
+{% assign keys = keys | append: k | append: ";" %}
+{% endif %}
+{% endfor %}
+{% endfor %}
+{% assign keys = keys | split: ";" | sort %}
+<div class="blog-tags" id="blog-tags" hidden>
+{% for k in keys %}
+{% if k == "" %}{% continue %}{% endif %}
+{% assign tag = k | split: "|" | last %}
+{% assign n = include.posts | where_exp: "p", "p.tags contains tag" | size %}
+<a class="blog-tag" href="#tag={{ tag | url_encode }}" data-tag="{{ tag }}"><span class="blog-tag__name">{{ tag }}</span><span class="blog-tag__count">{{ n }}</span></a>
+{% endfor %}
+</div>

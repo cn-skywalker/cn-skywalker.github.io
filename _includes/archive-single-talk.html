@@ -35,8 +35,8 @@
     {% if post.read_time %}
       <p class="page__meta"><i class="fa fa-clock" aria-hidden="true"></i> {% include read-time.html %}</p>
     {% endif %}
-    {% if post.date %}<p class="page__meta"><i class="fa fa-clock" aria-hidden="true"></i> {{ post.date | date: '%B %d, %Y' }}</p>{% endif %}
-    {% if post.venue %}<p class="archive__item-excerpt" itemprop="description">{{post.type}}, {{ post.venue }},  {{post.location}} {% endif %}
+    {% if post.date %}<p class="page__date"><strong><i class="fa fa-fw fa-calendar" aria-hidden="true"></i> 日期</strong> <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%Y-%m-%d' }}</time></p>{% endif %}
+    {% if post.venue or post.location or post.type %}{% if post.type == "Conference Talk" %}{% assign talk_type_zh = "会议报告" %}{% else %}{% assign talk_type_zh = post.type %}{% endif %}<p class="archive__item-excerpt" itemprop="description">{{ talk_type_zh }} · {{ post.venue }} · {{ post.location }}</p>{% endif %}
     {% if post.excerpt %}<p class="archive__item-excerpt" itemprop="description">{{ post.excerpt | markdownify }}</p>{% endif %}
   </article>
 </div>

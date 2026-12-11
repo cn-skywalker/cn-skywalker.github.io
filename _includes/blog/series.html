@@ -1,0 +1,45 @@
+{% comment %}专题系列：从文章的 series 字段归纳，按最新文章日期从新到旧排列。{% endcomment %}
+{% assign groups = include.posts | where_exp: "p", "p.series" | group_by_exp: "p", "p.series" %}
+{% assign keys = "" %}
+{% for g in groups %}
+{% assign latest = "" %}
+{% assign gitems = g.items | sort: "series_no" %}
+{% for p in gitems %}
+{% assign d = p.date | date: "%Y%m%d%H%M%S" %}
+{% if d > latest %}{% assign latest = d %}{% endif %}
+{% endfor %}
+{% assign gi = forloop.index0 %}
+{% assign keys = keys | append: latest | append: "|" | append: gi | append: ";" %}
+{% endfor %}
+{% assign keys = keys | split: ";" | sort | reverse %}
+{% if groups.size > 0 %}
+<section class="blog-series">
+<h2 class="blog-section-title">专题系列</h2>
+<div class="blog-series-grid">
+{% for k in keys %}
+{% if k == "" %}{% continue %}{% endif %}
+{% assign i = k | split: "|" | last | plus: 0 %}
+{% assign g = groups[i] %}
+{% assign gitems = g.items | sort: "series_no" %}
+{% assign p0 = gitems | last %}
+{% assign cname = p0.categories[0] %}
+{% assign cat = site.data.blog_categories | where_exp: "c", "c.name == cname" | first %}
+{% assign latest = k | split: "|" | first %}
+<div class="blog-series-card{% if cat %} blog-cat--{{ cat.key }}{% endif %}">
+<h3 class="blog-series-card__title">{{ g.name }}</h3>
+<p class="blog-series-card__meta">{{ g.size }} 篇 &middot; 最近更新 {{ latest | slice: 0, 4 }}-{{ latest | slice: 4, 2 }}-{{ latest | slice: 6, 2 }}</p>
+<ol class="blog-series-card__list">
+{% for p in gitems %}
+<li>
+{% assign noclass = "blog-no" %}
+{% unless cat %}{% assign noclass = "blog-no blog-no--plain" %}{% endunless %}
+<span class="{{ noclass }}">{{ p.series_no }}</span>
+<a class="blog-series-card__link" href="{{ p.url }}">{{ p.short | default: p.title }}</a>
+</li>
+{% endfor %}
+</ol>
+</div>
+{% endfor %}
+</div>
+</section>
+{% endif %}

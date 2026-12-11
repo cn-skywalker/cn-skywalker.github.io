@@ -1,0 +1,43 @@
+---
+layout: default
+---
+
+{% include base_path %}
+
+{% comment %}本页文章：分类页只取该分类的文章，首页取全部{% endcomment %}
+{% if page.category %}
+  {% assign blog_posts = site.posts | where_exp: "p", "p.categories[0] == page.category" %}
+{% else %}
+  {% assign blog_posts = site.posts %}
+{% endif %}
+
+<div id="main" role="main">
+  {% include sidebar.html %}
+
+  <div class="archive blog" data-blog data-total="{{ blog_posts | size }}">
+    <header class="blog-head">
+      <h1 class="page__title">{{ page.title }}</h1>
+      {% if page.category %}
+        <p class="blog-lead">{{ blog_posts | size }} 篇文章</p>
+        {% for c in site.data.blog_categories %}
+          {% if c.name == page.category %}<p class="blog-desc">{{ c.description }}</p>{% endif %}
+        {% endfor %}
+        <a class="blog-back" href="/posts/">&#8592; 全部博客</a>
+      {% else %}
+        <p class="blog-lead">共 {{ blog_posts | size }} 篇文章</p>
+      {% endif %}
+    </header>
+    {{ content }}
+    {% include blog/toolbar.html %}
+    {% include blog/tags.html posts=blog_posts %}
+    <p class="blog-status" id="blog-status" hidden>
+      <span class="blog-status__text"></span>
+      <button type="button" class="blog-clear">清除筛选</button>
+    </p>
+    <p class="blog-empty" id="blog-empty" hidden>没有符合条件的文章。</p>
+    {% include blog/series.html posts=blog_posts %}
+    {% include blog/list.html posts=blog_posts %}
+  </div>
+</div>
+
+<script defer src="{{ '/assets/js/blog/posts.js' | relative_url }}"></script>

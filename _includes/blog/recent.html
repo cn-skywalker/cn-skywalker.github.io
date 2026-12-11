@@ -1,0 +1,18 @@
+{% assign all = site.posts %}
+{% assign keys = "" %}
+{% for p in all %}
+{% assign d = p.date | date: "%Y%m%d%H%M%S" %}
+{% if p.series_no %}{% assign n = 99 | minus: p.series_no %}{% else %}{% assign n = 99 %}{% endif %}
+{% assign keys = keys | append: d | append: "-" | append: n | append: "|" | append: forloop.index0 | append: ";" %}
+{% endfor %}
+{% assign sorted = keys | split: ";" | sort | reverse | slice: 0, 5 %}
+<div class="blog-recent">
+{% for s in sorted %}
+{% if s == "" %}{% continue %}{% endif %}
+{% assign i = s | split: "|" | last | plus: 0 %}
+{% assign p = all[i] %}
+{% assign cname = p.categories[0] %}
+{% assign cat = site.data.blog_categories | where_exp: "c", "c.name == cname" | first %}
+{% include blog/row.html post=p cat=cat %}
+{% endfor %}
+</div>

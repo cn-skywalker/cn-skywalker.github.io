@@ -1,0 +1,26 @@
+{% comment %}
+  文章文末的分类与标签：分类徽章 + 标签胶囊。仅用于文章（page.is_post）。
+{% endcomment %}
+
+{% assign cname = page.categories[0] %}
+{% if cname %}
+  {% assign cat = site.data.blog_categories | where_exp: "c", "c.name == cname" | first %}
+{% endif %}
+{% assign has_tags = false %}
+{% if page.tags and page.tags[0] %}
+  {% assign has_tags = true %}
+{% endif %}
+
+{% if cat or has_tags %}
+<p class="blog-taxonomy">
+  {% if cat %}
+    <a class="blog-badge blog-cat--{{ cat.key }}" href="{{ base_path }}/posts/{{ cat.slug }}/">{{ cat.name }}</a>
+  {% endif %}
+  {% if has_tags %}
+    <span class="blog-taxonomy__label">{{ site.data.ui-text[site.locale].tags_label }}</span>
+    {% for tag in page.tags %}
+      <a class="blog-tagchip" href="{{ base_path }}/posts/#tag={{ tag | url_encode }}" rel="tag">{{ tag }}</a>
+    {% endfor %}
+  {% endif %}
+</p>
+{% endif %}

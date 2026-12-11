@@ -1,0 +1,24 @@
+{% comment %}
+  专题系列信息框：列出同一系列的全部文章，按 series_no 排序，标出当前篇。
+  仅用于带 series 字段的文章。分类色取当前文章的分类。
+{% endcomment %}
+
+{% assign series_posts = site.posts | where_exp: "p", "p.series == page.series" | sort: "series_no" %}
+{% assign scname = page.categories[0] %}
+{% assign scat = site.data.blog_categories | where_exp: "c", "c.name == scname" | first %}
+
+<div class="blog-series-box blog-cat--{{ scat.key | default: "a" }}">
+  <p class="blog-series-box__title"><span class="blog-series-box__label">专题系列</span> · <strong>{{ page.series }}</strong></p>
+  <ol class="blog-series-box__list">
+    {% for p in series_posts %}
+      <li class="blog-series-box__item{% if p.url == page.url %} is-current{% endif %}">
+        <span class="blog-no">{{ p.series_no }}</span>
+        {% if p.url == page.url %}
+          <span class="blog-series-box__text" aria-current="page">{{ p.short | default: p.title }}</span><span class="blog-series-box__here">当前</span>
+        {% else %}
+          <a class="blog-series-box__link" href="{{ base_path }}{{ p.url }}">{{ p.short | default: p.title }}</a>
+        {% endif %}
+      </li>
+    {% endfor %}
+  </ol>
+</div>

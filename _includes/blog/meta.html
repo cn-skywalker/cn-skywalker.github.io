@@ -1,0 +1,17 @@
+{% comment %}
+  文章页头的一行元信息：日期 · 分类徽章 · 阅读时长。仅用于文章（page.is_post）。
+{% endcomment %}
+
+<p class="page__meta blog-meta">
+  <time datetime="{{ page.date | date: "%Y-%m-%d" }}">{{ page.date | date: "%Y-%m-%d" }}</time>
+  {% assign cname = page.categories[0] %}
+  {% if cname %}
+    {% assign cat = site.data.blog_categories | where_exp: "c", "c.name == cname" | first %}
+    {% if cat %}
+       · <a class="blog-badge blog-cat--{{ cat.key }}" href="{{ base_path }}/posts/{{ cat.slug }}/">{{ cat.name }}</a>
+    {% endif %}
+  {% endif %}
+  {% if page.read_time %}
+    · {% include read-time.html %}
+  {% endif %}
+</p>

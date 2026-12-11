@@ -1,0 +1,55 @@
+---
+layout: archive
+title: "站点地图"
+permalink: /sitemap/
+author_profile: true
+---
+
+{% comment %}站点索引。栏目与博客分类手工排列并带说明；文章、论文、专利和报告的条目由站点数据生成。{% endcomment %}
+{% include base_path %}
+
+<p>站点上全部内容的索引。供搜索引擎使用的版本见 <a href="{{ base_path }}/sitemap.xml">sitemap.xml</a>。</p>
+
+<h2>页面</h2>
+<ul>
+  <li><a href="{{ base_path }}/">主页</a>：个人简介与最新文章</li>
+  <li><a href="{{ base_path }}/posts/">博客</a>：全部文章，可按分类、标签和关键词筛选
+    <ul>
+      {% for c in site.data.blog_categories %}
+        {% assign cat_posts = site.posts | where_exp: "p", "p.categories[0] == c.name" %}
+        <li><a href="{{ base_path }}/posts/{{ c.slug }}/">{{ c.name }}</a>（{{ cat_posts | size }} 篇）</li>
+      {% endfor %}
+    </ul>
+  </li>
+  <li><a href="{{ base_path }}/publications/">论文成果</a></li>
+  <li><a href="{{ base_path }}/patents/">专利成果</a></li>
+  <li><a href="{{ base_path }}/talks/">学术报告</a></li>
+  <li><a href="{{ base_path }}/awards/">竞赛与获奖</a></li>
+</ul>
+
+<h2>文章</h2>
+<p>共 {{ site.posts | size }} 篇，按年份从新到旧排列。</p>
+<div class="blog">
+{% include blog/list.html posts=site.posts %}
+</div>
+
+<h2>论文成果</h2>
+<ul>
+{% for post in site.publications reversed %}
+  <li><a href="{{ base_path }}{{ post.url }}">{{ post.title }}</a></li>
+{% endfor %}
+</ul>
+
+<h2>专利成果</h2>
+<ul>
+{% for post in site.patents reversed %}
+  <li><a href="{{ base_path }}{{ post.url }}">{{ post.title }}</a></li>
+{% endfor %}
+</ul>
+
+<h2>学术报告</h2>
+<ul>
+{% for post in site.talks reversed %}
+  <li><a href="{{ base_path }}{{ post.url }}">{{ post.title }}</a></li>
+{% endfor %}
+</ul>

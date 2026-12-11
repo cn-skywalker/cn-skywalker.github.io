@@ -2,7 +2,8 @@
     <!DOCTYPE html>
     <html>
     <head>
-    	<title>Leaflet debug page</title>
+    	<meta charset="utf-8" />
+    	<title>学术报告地点地图</title>
 
     	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.0.0-beta.2/leaflet.css" />
     	<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.0.0-beta.2/leaflet.js"></script>
@@ -18,7 +19,6 @@
     <body>
 
     	<div id="map"></div>
-    	<span>Mouse over a cluster to see the bounds of its children and click a cluster to zoom to those bounds</span>
     	<script type="text/javascript">
     		var tiles = L.tileLayer('http://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', {
               maxZoom: 18,
@@ -39,6 +39,10 @@
     		}
     		map.addLayer(markers);
     		map.zoomIn();
+    		// 窄屏（手机）上世界视图放不下报告地点，改为聚焦到全部标记点
+    		if (window.innerWidth < 700 && addressPoints.length > 0) {
+    			map.fitBounds(markers.getBounds().pad(0.6));
+    		}
     	</script>
     </body>
     </html>

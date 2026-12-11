@@ -1,0 +1,19 @@
+{% assign post = include.post %}
+{% assign cat = include.cat %}
+{% comment %}标签先各自连成字符串再用：Liquid 4 的 join 只接受数组，文章没有标签时也不能直接对空值使用。{% endcomment %}
+{% assign tag_text = "" %}
+{% assign tag_list = "" %}
+{% if post.tags %}
+{% assign tag_text = post.tags | join: " " %}
+{% assign tag_list = post.tags | join: "|" %}
+{% endif %}
+{% assign search_text = post.title | append: " " | append: post.series | append: " " | append: post.short | append: " " | append: tag_text | downcase %}
+<article class="blog-item{% if cat %} blog-cat--{{ cat.key }}{% endif %}" data-cat="{{ cat.slug }}" data-tags="{{ tag_list | escape }}" data-search="{{ search_text | escape }}">
+<a class="blog-item__link" href="{{ post.url }}">
+<time class="blog-item__date" datetime="{{ post.date | date: "%Y-%m-%d" }}">{{ post.date | date: "%Y-%m-%d" }}</time>
+<span class="blog-item__text-wrap">
+{% if post.series %}<span class="blog-item__series">{{ post.series }}</span><span class="blog-no">{{ post.series_no }}</span><span class="blog-item__text">{{ post.short | default: post.title }}</span>{% else %}<span class="blog-item__text">{{ post.title }}</span>{% endif %}
+</span>
+</a>
+{% if cat %}<a class="blog-badge blog-cat--{{ cat.key }}" href="/posts/{{ cat.slug }}/">{{ cat.name }}</a>{% endif %}
+</article>

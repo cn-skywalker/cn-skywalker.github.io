@@ -52,5 +52,19 @@ html[data-theme="dark"] {
     --global-text-color                 : #{$text};
     --global-text-color-light           : #f3f3f3;
     --global-thead-color                : #{$background-lighter};
+    /* Blog pages: secondary text, hairlines, surfaces and the four category colors */
+    --blog-muted                        : #b8bdc2;
+    --blog-hairline                     : #5e5e5e;
+    --blog-row-hover                    : #535353;
+    --blog-surface                      : #505050;
+    --blog-base-bg                      : #{$background};
+    --blog-cat-a-fg                     : #6ee7d3;
+    --blog-cat-a-bg                     : rgba(110, 231, 211, 0.14);
+    --blog-cat-b-fg                     : #a7b3f5;
+    --blog-cat-b-bg                     : rgba(167, 179, 245, 0.15);
+    --blog-cat-c-fg                     : #f3c56b;
+    --blog-cat-c-bg                     : rgba(243, 197, 107, 0.15);
+    --blog-cat-d-fg                     : #b3bac4;
+    --blog-cat-d-bg                     : rgba(179, 186, 196, 0.16);
 }
 

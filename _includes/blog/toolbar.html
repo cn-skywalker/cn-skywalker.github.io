@@ -1,0 +1,19 @@
+{% assign total = site.posts | size %}
+<div class="blog-toolbar">
+<div class="blog-cats" role="group" aria-label="按分类筛选">
+<a class="blog-chip blog-chip--all{% unless page.category %} is-active{% endunless %}" href="/posts/"{% unless page.category %} aria-current="page"{% endunless %}><span class="blog-chip__label">全部</span><span class="blog-chip__count">{{ total }}</span></a>
+{% for c in site.data.blog_categories %}
+{% assign n = site.posts | where_exp: "p", "p.categories[0] == c.name" | size %}
+{% assign on = false %}
+{% if c.name == page.category %}{% assign on = true %}{% endif %}
+<a class="blog-chip blog-cat--{{ c.key }}{% if on %} is-active{% endif %}" href="/posts/{{ c.slug }}/"{% if on %} aria-current="page"{% endif %}><span class="blog-chip__label">{{ c.name }}</span><span class="blog-chip__count">{{ n }}</span></a>
+{% endfor %}
+</div>
+<div class="blog-tools">
+<label class="blog-search">
+<i class="fa fa-fw fa-search" aria-hidden="true"></i>
+<input type="search" id="blog-search" placeholder="搜索标题或标签" autocomplete="off">
+</label>
+<button type="button" class="blog-tags-toggle" id="blog-tags-toggle" aria-expanded="false" aria-controls="blog-tags" hidden>标签</button>
+</div>
+</div>
