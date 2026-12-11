@@ -2,14 +2,11 @@
 title: 'Pomraning随机混合物输运理论（四）：含散射马尔可夫混合——LP模型与渐近极限'
 date: 2026-12-06
 permalink: /posts/2026/06/pomraning-stochastic-mixtures-4/
-tags:
-  - 输运理论
-  - 随机介质
-  - 马尔可夫过程
-  - 散射
-  - 渐近极限
-categories:
-  - 学习笔记
+categories: [随机介质与输运理论]
+tags: [Pomraning, 马尔可夫过程, 散射, 渐近极限]
+series: Pomraning 随机混合物输运理论
+series_no: 4
+short: 含散射马尔可夫混合——LP模型与渐近极限
 ---
 
 # Pomraning随机混合物输运理论（四）：含散射马尔可夫混合——LP模型与渐近极限

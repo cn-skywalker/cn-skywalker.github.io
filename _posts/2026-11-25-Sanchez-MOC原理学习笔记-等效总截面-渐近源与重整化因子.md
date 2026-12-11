@@ -2,8 +2,8 @@
 title: "Sanchez-MOC 原理学习笔记：等效总截面、渐近源与重整化因子"
 date: 2026-11-25
 permalink: /posts/2026/25/sanchez-moc-principles/
-categories: [学习笔记]
-tags: [随机介质, 弦长分布, 更新过程, 学习笔记]
+categories: [随机介质与输运理论]
+tags: [Sanchez-Pomraning, 特征线法, 弦长分布]
 ---
 
 弥散颗粒燃料的燃料区里混着大量小颗粒，颗粒位置随机。确定论程序逐颗划分区域并做射线追踪不现实。Sanchez-MOC 把这样的区处理成一种等效均匀材料，特征线扫描照常进行。本文给出等效过程的完整推导，并用极限和量纲检验关键公式。主文献是 Liang 等 2021【Ref.1】。

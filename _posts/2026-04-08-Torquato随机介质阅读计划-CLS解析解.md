@@ -2,14 +2,8 @@
 title: 'Torquato《Random Heterogeneous Materials》阅读计划——CLS解析解方向'
 date: 2026-04-08
 permalink: /posts/2026/08/Torquato-reading-plan-CLS/
-tags:
-  - 随机介质
-  - Torquato
-  - CLS
-  - 弦长抽样
-  - 阅读计划
-categories:
-  - 学习笔记
+categories: [随机介质与输运理论]
+tags: [Torquato, CLS]
 ---
 
 # Torquato《Random Heterogeneous Materials》阅读计划

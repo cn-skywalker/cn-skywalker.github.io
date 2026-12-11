@@ -2,14 +2,11 @@
 title: 'Pomraning随机混合物输运理论（五）：非马尔可夫混合——交错更新与修正马尔可夫模型'
 date: 2026-12-06
 permalink: /posts/2026/06/pomraning-stochastic-mixtures-5/
-tags:
-  - 输运理论
-  - 随机介质
-  - 更新过程
-  - 非马尔可夫统计
-  - 弦长分布
-categories:
-  - 学习笔记
+categories: [随机介质与输运理论]
+tags: [Pomraning, 更新过程, 非马尔可夫统计, 弦长分布]
+series: Pomraning 随机混合物输运理论
+series_no: 5
+short: 非马尔可夫混合——交错更新与修正马尔可夫模型
 ---
 
 # Pomraning随机混合物输运理论（五）：非马尔可夫混合——交错更新与修正马尔可夫模型

@@ -2,13 +2,8 @@
 title: 'Random Heterogeneous Materials 符号整理与读书笔记'
 date: 2026-04-08
 permalink: /posts/2026/08/RHM-symbols-and-notes/
-tags:
-  - 随机介质
-  - Torquato
-  - 统计力学
-  - 微观结构
-categories:
-  - 学习笔记
+categories: [随机介质与输运理论]
+tags: [Torquato, 统计力学, 微观结构]
 ---
 
 # Random Heterogeneous Materials: Microstructure and Macroscopic Properties

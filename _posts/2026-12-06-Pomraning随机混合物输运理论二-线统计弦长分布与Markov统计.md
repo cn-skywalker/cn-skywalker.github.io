@@ -2,14 +2,11 @@
 title: 'Pomraning随机混合物输运理论（二）：线统计、弦长分布与Markov统计'
 date: 2026-12-06
 permalink: /posts/2026/06/pomraning-stochastic-mixtures-2/
-tags:
-  - 输运理论
-  - 随机介质
-  - 线统计
-  - 弦长分布
-  - 马尔可夫过程
-categories:
-  - 学习笔记
+categories: [随机介质与输运理论]
+tags: [Pomraning, 线统计, 弦长分布, 马尔可夫过程]
+series: Pomraning 随机混合物输运理论
+series_no: 2
+short: 线统计、弦长分布与Markov统计
 ---
 
 # Pomraning随机混合物输运理论（二）：线统计、弦长分布与Markov统计

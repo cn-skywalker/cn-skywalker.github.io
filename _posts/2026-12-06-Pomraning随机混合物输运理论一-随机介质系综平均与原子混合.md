@@ -2,13 +2,11 @@
 title: 'Pomraning随机混合物输运理论（一）：随机介质、系综平均与原子混合'
 date: 2026-12-06
 permalink: /posts/2026/06/pomraning-stochastic-mixtures-1/
-tags:
-  - 输运理论
-  - 随机介质
-  - 系综平均
-  - 原子混合
-categories:
-  - 学习笔记
+categories: [随机介质与输运理论]
+tags: [Pomraning, 系综平均, 原子混合]
+series: Pomraning 随机混合物输运理论
+series_no: 1
+short: 随机介质、系综平均与原子混合
 ---
 
 # Pomraning随机混合物输运理论（一）：随机介质、系综平均与原子混合

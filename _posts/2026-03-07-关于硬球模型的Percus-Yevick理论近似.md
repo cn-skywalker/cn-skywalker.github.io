@@ -2,12 +2,8 @@
 title: '关于硬球模型的Percus-Yevick理论近似'
 date: 2026-03-07
 permalink: /posts/2026/07/Percus-Yevick/
-tags:
-  - 硬球模型
-  - Percus-Yevick理论
-  - 随机介质
-categories:
-  - 学习笔记
+categories: [随机介质与输运理论]
+tags: [硬球模型, Percus-Yevick, 几何性质]
 ---
 # Percus-Yevick公式
 

@@ -2,14 +2,11 @@
 title: 'Pomraning随机混合物输运理论（三）：无散射马尔可夫混合——平滑法与主方程'
 date: 2026-12-06
 permalink: /posts/2026/06/pomraning-stochastic-mixtures-3/
-tags:
-  - 输运理论
-  - 随机介质
-  - 马尔可夫过程
-  - 主方程
-  - 系综平均
-categories:
-  - 学习笔记
+categories: [随机介质与输运理论]
+tags: [Pomraning, 马尔可夫过程, 主方程]
+series: Pomraning 随机混合物输运理论
+series_no: 3
+short: 无散射马尔可夫混合——平滑法与主方程
 ---
 
 # Pomraning随机混合物输运理论（三）：无散射马尔可夫混合——平滑法与主方程

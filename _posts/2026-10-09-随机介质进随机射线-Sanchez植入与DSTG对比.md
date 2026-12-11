@@ -1,10 +1,12 @@
 ---
-layout: post
 title: "随机介质进随机射线：Sanchez 植入与 CLS、DSTG 的对比"
 date: 2026-10-09
 permalink: /posts/2026/09/sanchez-cls-dstg-comparison/
-categories: [核工程, 蒙特卡罗方法]
-tags: [随机射线法, Sanchez-Pomraning, DSTG, 弦长抽样, 随机介质, OpenMC]
+categories: [蒙特卡洛与随机射线法]
+tags: [随机射线法, Sanchez-Pomraning, CLS, DSTG]
+series: 随机射线法
+series_no: 4
+short: Sanchez 植入与 CLS、DSTG 的对比
 ---
 
 本博客的随机射线法系列已经走了三篇：[源码解析](/posts/2026/03/openmc-random-ray-source-analysis/)篇拆开了 OpenMC 随机射线求解器的六步主循环，[一维踩坑](/posts/2026/03/random-ray-1d-pitfalls/)篇记录了把算法压到一维时体积估计失效的教训，[误差机制](/posts/2026/04/random-ray-error-mechanism/)篇解释了负通量与 cell-miss 偏置的来龙去脉。三篇文章反复确认同一个事实：随机只发生在射线出生的时刻，段内物理是确定性的特征线衰减公式。这个事实是本文全部讨论的地基。

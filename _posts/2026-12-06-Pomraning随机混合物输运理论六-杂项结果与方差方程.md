@@ -2,14 +2,11 @@
 title: 'Pomraning随机混合物输运理论（六）：杂项结果与方差方程——系列终篇'
 date: 2026-12-06
 permalink: /posts/2026/06/pomraning-stochastic-mixtures-6/
-tags:
-  - 输运理论
-  - 随机介质
-  - 通量限界扩散
-  - 主方程
-  - 方差
-categories:
-  - 学习笔记
+categories: [随机介质与输运理论]
+tags: [Pomraning, 通量限界扩散, 主方程, 方差]
+series: Pomraning 随机混合物输运理论
+series_no: 6
+short: 杂项结果与方差方程——系列终篇
 ---
 
 # Pomraning随机混合物输运理论（六）：杂项结果与方差方程——系列终篇

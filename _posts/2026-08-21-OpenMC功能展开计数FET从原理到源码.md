@@ -2,16 +2,8 @@
 title: 'OpenMC 功能展开计数（FET）学习笔记：从数学原理到 C++ 源码实现'
 date: 2026-08-21
 permalink: /posts/2026/21/openmc-fet-expansion-tally/
-tags:
-  - OpenMC
-  - FET
-  - 功能展开计数
-  - 蒙特卡罗方法
-  - Legendre 多项式
-  - 源码分析
-categories:
-  - 核工程
-  - 蒙特卡罗方法
+categories: [OpenMC 与程序工具]
+tags: [OpenMC, FET, Legendre 多项式]
 ---
 
 # OpenMC 功能展开计数（FET）学习笔记：从数学原理到 C++ 源码实现
@@ -378,7 +370,7 @@ M0 ... M8  (statepoint 里的 9 个数)
 3. **与 mesh tally 对比的本质**：mesh 是"直方图基"（分段常数），FET 是"全局光滑基"。后者系数
    可直接对比、可解析求导/积分——这正是把 FET 移植到 Random Ray 求解器的动机：用少量展开系数
    替代 overlay mesh tally，重建连续通量（随机射线法本身可参见本博客
-   《[从蒙特卡罗到随机射线法：OpenMC 源码实现解析](https://cn-skywalker.github.io/核工程/蒙特卡罗方法/OpenMC随机射线法源码解析/)》）。
+   《[从蒙特卡罗到随机射线法：OpenMC 源码实现解析](/posts/2026/03/openmc-random-ray-source-analysis/)》）。
 
 ## 7. 上手小实验
 

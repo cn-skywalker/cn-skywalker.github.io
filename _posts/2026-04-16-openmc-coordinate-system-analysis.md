@@ -2,13 +2,8 @@
 title: 'OpenMC 坐标体系与粒子跟踪全流程深度分析报告'
 date: 2026-04-16
 permalink: /posts/2026/16/OpenMC-coordinate-system-analysis/
-tags:
-  - OpenMC
-  - 坐标系统
-  - 粒子跟踪
-  - 蒙特卡罗
-categories:
-  - 学习笔记
+categories: [OpenMC 与程序工具]
+tags: [OpenMC, 粒子跟踪, 蒙特卡洛]
 ---
 
 # OpenMC 坐标体系与粒子跟踪全流程深度分析报告

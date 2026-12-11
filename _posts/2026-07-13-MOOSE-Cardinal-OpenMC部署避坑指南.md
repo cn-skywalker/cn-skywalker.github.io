@@ -1,9 +1,10 @@
 ---
-layout: post
 title: "MOOSE + Cardinal + OpenMC 部署经验与避坑指南"
 date: 2026-07-13
-categories: [核工程, 反应堆物理]
-tags: [MOOSE, Cardinal, OpenMC, 环境部署, 踩坑记录]
+permalink: /posts/2026/13/moose-cardinal-openmc/
+redirect_from: /核工程/反应堆物理/MOOSE-Cardinal-OpenMC部署避坑指南/
+categories: [OpenMC 与程序工具]
+tags: [MOOSE, Cardinal, OpenMC, 环境配置]
 ---
 
 > 本文档基于在 `virtual_test_bed` 容器环境中的实际部署经验整理。
