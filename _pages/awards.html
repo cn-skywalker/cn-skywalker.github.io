@@ -15,7 +15,9 @@ author_profile: true
       {% assign current_year = item.year %}
       <div class="timeline__year">{{ current_year }}</div>
     {% endif %}
-    <div class="timeline__item {% if forloop.index0 % 2 == 0 %}timeline__item--left{% else %}timeline__item--right{% endif %}">
+    {% comment %}奇偶交替要经过 modulo 过滤器：GitHub Pages 上的 Liquid 4 不认识 % 取余运算符。{% endcomment %}
+    {% assign even = forloop.index0 | modulo: 2 %}
+    <div class="timeline__item {% if even == 0 %}timeline__item--left{% else %}timeline__item--right{% endif %}">
       <div class="timeline__dot"></div>
       <div class="timeline__content">
         <div class="timeline__title">{{ item.title }}</div>

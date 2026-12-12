@@ -33,4 +33,6 @@
 - 页面里的样式表和脚本地址取自站点地址 `url`。加 `--serve` 时脚本自动让页面改从本地服务器加载，所以本地看到的是新编译的样式；只渲染不加 `--serve` 时地址仍是线上的，打开渲染结果看到的是线上旧样式。需要指定别的地址时用 `--url <地址>`。
 - 该环境只装了 python-liquid、libsass、PyYAML（另用 PATH 上的 pandoc 转换正文），与写作无关的脚本仍用 sci 环境；装包前先征得同意，且只用 pip。
 - 预览与线上的差别：正文由 pandoc 转换，行内公式会独占一行，代码无高亮，`{: .notice }` 不生效。预览通过不等于线上通过，最终以推送后的线上页面为准。
-- 模板写法按线上环境（Jekyll 3.10 / Liquid 4）的保守写法：不用 `{% liquid %}`、`{% render %}`、`{% echo %}`，不用 `push/pop/shift/unshift/concat` 过滤器；筛选用 `where_exp`，不用 `where`。
+- 预览用的 Liquid 是 Python 实现，比线上宽松。2026-12 改版推送时，`where_exp` 里的 `and` 预览没有查出，线上构建失败。推送后到仓库的 Actions 页面确认 “pages build and deployment” 成功；构建失败时不会有新的部署记录，完整日志需要仓库管理权限才能查看。
+- 模板写法按线上环境（Jekyll 3.10 / Liquid 4）的保守写法：不用 `{% liquid %}`、`{% render %}`、`{% echo %}`，不用 `push/pop/shift/unshift/concat` 过滤器；筛选用 `where_exp`，不用 `where`。`where_exp` 的表达式只能是一个比较，不能写 `and`、`or`（多个条件就连用两次筛选）；条件里不能用 `%` 取余，要用 `modulo` 过滤器。这两条预览脚本会检查。
+- 已在线上环境逐个验证可用：`where_exp` 里用 `==`、`!=`、`contains`、下标（如 `p.categories[0]`）和不带比较符的表达式；`group_by_exp`；`sort: "属性"`；`modulo`、`ceil`、`truncate`、`strip`、`url_encode`；`slice` 用负数位置；`{% break %}`、`{% continue %}`。
